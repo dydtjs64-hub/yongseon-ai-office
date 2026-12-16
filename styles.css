@@ -849,6 +849,7 @@ button, input, select { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 11px;
 }
+.modal-body > * { flex: 0 0 auto; }
 .modal-body::-webkit-scrollbar { width: 8px; }
 .modal-body::-webkit-scrollbar-thumb { background: #2b3348; border-radius: 4px; }
 
