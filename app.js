@@ -52,6 +52,158 @@ const DEFAULT_NAME = {
 const TEACHER = "teacher";
 const TEACHER_NAME = "대표 (나)";
 
+/* CHAR-SVG:START ── 귀여운 AI 캐릭터 (포켓몬풍 오리지널 SVG) ───────── */
+const CHAR_SET = {
+  teacher: { body: "#f8cf74", body2: "#fff2cf", line: "#b7781a", cheek: "#f4876f", kind: "shiba" },
+  aru:     { body: "#7fdcc0", body2: "#d8f8ec", line: "#2f8f74", cheek: "#f79b9b", kind: "sprout" },
+  docbot:  { body: "#8ecdf3", body2: "#e0f2fd", line: "#2f7cad", cheek: "#f59b9b", kind: "owl" },
+  assist:  { body: "#b8abf2", body2: "#e8e3fd", line: "#6a55b8", cheek: "#f59bb6", kind: "clip" },
+  keyring: { body: "#ffbf94", body2: "#ffe9d9", line: "#c07a3c", cheek: "#f78d7e", kind: "fox" },
+  muse:    { body: "#ffa8bb", body2: "#ffe1e7", line: "#c4576f", cheek: "#f4657f", kind: "bunny" },
+  claude:  { body: "#f0a97f", body2: "#ffe6d2", line: "#b9693a", cheek: "#f08872", kind: "bookfox" },
+  gemini:  { body: "#7fe0ea", body2: "#e4dcff", line: "#2f97a8", cheek: "#f59bb6", kind: "star" },
+  generic: { body: "#a9c2de", body2: "#e9f1fa", line: "#5c7699", cheek: "#f59b9b", kind: "generic" },
+};
+
+function charStar(cx, cy, r, fill, stroke) {
+  const i = r * 0.3;
+  return `<path d="M${cx} ${cy - r} L${cx + i} ${cy - i} L${cx + r} ${cy} L${cx + i} ${cy + i} L${cx} ${cy + r} L${cx - i} ${cy + i} L${cx - r} ${cy} L${cx - i} ${cy - i} Z" fill="${fill}" stroke="${stroke}" stroke-width="1.3" stroke-linejoin="round"/>`;
+}
+
+function getCharacterSvg(key, opts) {
+  const o = CHAR_SET[key] || CHAR_SET.generic;
+  const s = o.line;
+  const bob = opts && opts.bob ? "char-bob" : "";
+  const ear = (d, fill) =>
+    `<path d="${d}" fill="${fill || o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+  let back = "";
+  let front = "";
+
+  if (o.kind === "shiba") {
+    back =
+      ear("M27 30 C19 16 24 5 35 9 C43 13 42 24 38 30 Z") +
+      ear("M73 30 C81 16 76 5 65 9 C57 13 58 24 62 30 Z");
+    front =
+      `<path d="M32 17 L36 6 L43 12.5 L50 1.5 L57 12.5 L64 6 L68 17 Z" fill="#fbc531" stroke="#c89211" stroke-width="2" stroke-linejoin="round"/>` +
+      `<rect x="31" y="15" width="38" height="7" rx="3.5" fill="#f7b712" stroke="#c89211" stroke-width="1.6"/>` +
+      `<circle cx="50" cy="11" r="2.6" fill="#ff6b8a"/>` +
+      `<circle cx="38.5" cy="14.5" r="1.8" fill="#7fd8ff"/>` +
+      `<circle cx="61.5" cy="14.5" r="1.8" fill="#7fd8ff"/>`;
+  } else if (o.kind === "sprout") {
+    back =
+      `<path d="M50 23 V13" stroke="#3f9e78" stroke-width="3.2" stroke-linecap="round" fill="none"/>` +
+      ear("M50 15 C42 15 36 10 36 4 C44 4 50 7 50 15 Z", "#79dcb6") +
+      ear("M50 13 C58 13 64 8 64 2 C56 2 50 5 50 13 Z", "#96e8c8");
+    front = `<circle cx="50" cy="78" r="2.2" fill="${s}" opacity=".16"/><circle cx="43" cy="80" r="1.6" fill="${s}" opacity=".13"/><circle cx="57" cy="80" r="1.6" fill="${s}" opacity=".13"/>`;
+  } else if (o.kind === "owl") {
+    back =
+      ear("M30 27 L26 12 L41 21 Z") +
+      ear("M70 27 L74 12 L59 21 Z");
+    front =
+      `<ellipse cx="20" cy="66" rx="6.5" ry="11.5" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2"/>` +
+      `<ellipse cx="80" cy="66" rx="6.5" ry="11.5" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2"/>` +
+      `<g transform="rotate(-6 50 82)">` +
+        `<rect x="35" y="73" width="30" height="21" rx="3.5" fill="#ffffff" stroke="#8fb9d6" stroke-width="2"/>` +
+        `<path d="M41 80 h18 M41 85 h18 M41 90 h12" stroke="#aecbdf" stroke-width="2" stroke-linecap="round"/>` +
+      `</g>` +
+      `<path d="M68 62 C74 54 79 52 84 53 C82 60 76 67 69 69 Z" fill="#f8cf74" stroke="#c99a2e" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<path d="M69 69 L66 74" stroke="#c99a2e" stroke-width="1.8" stroke-linecap="round"/>`;
+  } else if (o.kind === "clip") {
+    back = `<path d="M20 52 C20 28 33 13 50 13 C67 13 80 28 80 52" fill="none" stroke="#6a55b8" stroke-width="4.2" stroke-linecap="round"/>`;
+    front =
+      `<rect x="12" y="43" width="13" height="19" rx="6.5" fill="#9a89ee" stroke="#6a55b8" stroke-width="2"/>` +
+      `<rect x="75" y="43" width="13" height="19" rx="6.5" fill="#9a89ee" stroke="#6a55b8" stroke-width="2"/>` +
+      `<path d="M18 62 C19 69 25 72 31 68" fill="none" stroke="#6a55b8" stroke-width="2.4" stroke-linecap="round"/>` +
+      `<circle cx="31" cy="68" r="2.4" fill="#6a55b8"/>` +
+      charStar(67, 78, 6.5, "#ffd76a", "#d9a622") +
+      `<circle cx="50" cy="82.5" r="2.1" fill="#ffffff" opacity=".65"/>`;
+  } else if (o.kind === "fox") {
+    back =
+      ear("M30 29 L23 9 L45 21 Z") +
+      ear("M70 29 L77 9 L55 21 Z");
+    front =
+      `<path d="M31 26 L27 15 L40 21 Z" fill="${o.body2}"/><path d="M69 26 L73 15 L60 21 Z" fill="${o.body2}"/>` +
+      `<g fill="none" stroke="#e0a51c" stroke-width="3.4" stroke-linecap="round">` +
+        `<circle cx="74" cy="73" r="5.4"/>` +
+        `<path d="M74 78.4 V90"/>` +
+        `<path d="M74 85 h5.4"/>` +
+        `<path d="M74 89 h4"/>` +
+      `</g>`;
+  } else if (o.kind === "bunny") {
+    back =
+      `<ellipse cx="38" cy="11" rx="6.6" ry="15" transform="rotate(-10 38 11)" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2.2"/>` +
+      `<ellipse cx="38" cy="12" rx="3.2" ry="9.6" transform="rotate(-10 38 12)" fill="#ffe1e8"/>` +
+      `<ellipse cx="62" cy="11" rx="6.6" ry="15" transform="rotate(10 62 11)" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2.2"/>` +
+      `<ellipse cx="62" cy="12" rx="3.2" ry="9.6" transform="rotate(10 62 12)" fill="#ffe1e8"/>`;
+    front =
+      `<g transform="rotate(-13 43 22)">` +
+        `<ellipse cx="43" cy="22" rx="19" ry="7.6" fill="#e8587a" stroke="#c34463" stroke-width="2"/>` +
+        `<circle cx="43" cy="14" r="2.5" fill="#c34463"/>` +
+      `</g>` +
+      `<g transform="rotate(18 75 67)">` +
+        `<rect x="72" y="55" width="6" height="16" rx="2.6" fill="#d79a53" stroke="#b47c3a" stroke-width="1.4"/>` +
+        `<path d="M72 71 h6 l-1.6 8.5 h-2.8 Z" fill="#8b78e0" stroke="#6f5cc9" stroke-width="1.2" stroke-linejoin="round"/>` +
+      `</g>`;
+  } else if (o.kind === "bookfox") {
+    back =
+      ear("M30 29 L23 9 L45 21 Z") +
+      ear("M70 29 L77 9 L55 21 Z");
+    front =
+      `<path d="M31 26 L27 15 L40 21 Z" fill="${o.body2}"/><path d="M69 26 L73 15 L60 21 Z" fill="${o.body2}"/>` +
+      `<g fill="none" stroke="#7a4a26" stroke-width="2.4">` +
+        `<circle cx="39" cy="48" r="9.6"/>` +
+        `<circle cx="61" cy="48" r="9.6"/>` +
+        `<path d="M48.6 48 h2.8"/>` +
+        `<path d="M29.4 44.5 l-5 -2.4"/>` +
+        `<path d="M70.6 44.5 l5 -2.4"/>` +
+      `</g>` +
+      `<g transform="rotate(-5 50 82)">` +
+        `<rect x="36" y="74" width="28" height="16" rx="3" fill="#fff6ea" stroke="#c98a5b" stroke-width="2"/>` +
+        `<path d="M50 75 V89" stroke="#c98a5b" stroke-width="1.8"/>` +
+        `<path d="M40 79 h6 M40 83 h6 M54 79 h6 M54 83 h6" stroke="#dcb190" stroke-width="1.6" stroke-linecap="round"/>` +
+      `</g>`;
+  } else if (o.kind === "star") {
+    back =
+      `<path d="M41 23 L34 14" stroke="${s}" stroke-width="2.6" stroke-linecap="round"/>` +
+      `<path d="M59 23 L66 14" stroke="${s}" stroke-width="2.6" stroke-linecap="round"/>` +
+      charStar(33, 9, 8, "#a78bfa", "#7c5cf0") +
+      charStar(67, 8, 9.5, "#7dd3fc", "#38a5cc");
+    front =
+      charStar(50, 76, 7.5, "#a78bfa", "#7c5cf0") +
+      `<path d="M26 62 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4 Z" fill="#e9e2ff"/>` +
+      `<path d="M76 58 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z" fill="#e9e2ff"/>`;
+  } else {
+    back =
+      `<path d="M50 23 V14" stroke="${s}" stroke-width="2.8" stroke-linecap="round"/>` +
+      `<circle cx="50" cy="10" r="4.4" fill="#9fd0f0" stroke="${s}" stroke-width="2"/>`;
+    front = `<circle cx="50" cy="80" r="2.4" fill="${s}" opacity=".18"/>`;
+  }
+
+  return `<svg class="char" viewBox="0 0 100 100" aria-hidden="true" focusable="false">` +
+    `<ellipse cx="50" cy="94" rx="21" ry="4.2" fill="#0f172a" opacity=".07"/>` +
+    `<g class="${bob}">` +
+      back +
+      `<ellipse cx="50" cy="53" rx="33" ry="35" fill="${o.body}" stroke="${s}" stroke-opacity=".35" stroke-width="2.6"/>` +
+      `<ellipse cx="50" cy="75" rx="16.5" ry="10" fill="${o.body2}"/>` +
+      `<ellipse cx="33" cy="29" rx="7" ry="4.4" fill="#ffffff" opacity=".3" transform="rotate(-20 33 29)"/>` +
+      `<g class="char-blink">` +
+        `<ellipse cx="39" cy="48" rx="5.4" ry="6.4" fill="#2a3242"/>` +
+        `<ellipse cx="61" cy="48" rx="5.4" ry="6.4" fill="#2a3242"/>` +
+        `<circle cx="40.9" cy="45.6" r="2" fill="#ffffff"/>` +
+        `<circle cx="62.9" cy="45.6" r="2" fill="#ffffff"/>` +
+        `<circle cx="37.2" cy="51.2" r="1" fill="#ffffff" opacity=".8"/>` +
+        `<circle cx="59.2" cy="51.2" r="1" fill="#ffffff" opacity=".8"/>` +
+      `</g>` +
+      `<ellipse cx="29" cy="57" rx="6" ry="3.6" fill="${o.cheek}" opacity=".55"/>` +
+      `<ellipse cx="71" cy="57" rx="6" ry="3.6" fill="${o.cheek}" opacity=".55"/>` +
+      `<path d="M45 57.5 q2.6 3.4 5 0 q2.4 3.4 5 0" fill="none" stroke="#2a3242" stroke-width="2" stroke-linecap="round"/>` +
+      front +
+    `</g>` +
+  `</svg>`;
+}
+/* CHAR-SVG:END */
+
 /* ── 상태 ─────────────────────────────────────────────── */
 const state = {
   agents: {},
@@ -176,7 +328,7 @@ function renderAgents() {
     .map((key) => {
       const a = agentInfo(key);
       return `<button class="agent" data-agent-key="${esc(key)}" data-status="${esc(a.status)}" title="눌러서 상태 바꾸기">
-        <span class="agent-ava">${esc(a.emoji)}</span>
+        <span class="agent-ava">${getCharacterSvg(key, { bob: a.status === "working" })}</span>
         <span class="agent-body">
           <span class="agent-name">${esc(a.name)}</span>
           <span class="agent-meta"><i class="status-dot"></i><b>${esc(STATUS_LABEL[a.status] || a.status)}</b> · ${esc(TEAMS[a.room]?.name || "사무실")}</span>
@@ -226,17 +378,20 @@ function renderPlan() {
       const taken = inRoom
         .map((k) => {
           const a = agentInfo(k);
-          const meta = [a.role, STATUS_LABEL[a.status] || a.status].filter(Boolean).join(" · ");
-          return `<div class="desk taken" title="${esc(a.name)} · ${esc(meta)}">
-            <span class="desk-screen">${esc(a.emoji)}</span>
+          const label = [a.role, STATUS_LABEL[a.status] || a.status].filter(Boolean).join(" · ");
+          const deskRole = a.role || STATUS_LABEL[a.status] || "";
+          return `<div class="desk taken${a.status === "working" ? " is-working" : ""}" title="${esc(a.name)} · ${esc(label)}">
+            <span class="desk-char">${getCharacterSvg(k, { bob: a.status === "working" })}</span>
             <span class="desk-name">${esc(a.name.split(" ")[0])}</span>
+            <span class="desk-role">${esc(deskRole)}</span>
           </div>`;
         })
         .join("");
       const bossDesk = team === "principal"
         ? `<div class="desk taken desk-boss" title="대표 최용선 · 사무실 주인">
-            <span class="desk-screen">👑</span>
+            <span class="desk-char">${getCharacterSvg("teacher")}</span>
             <span class="desk-name">대표</span>
+            <span class="desk-role">용선</span>
           </div>`
         : "";
       const seats = inRoom.length + (bossDesk ? 1 : 0);
@@ -246,7 +401,7 @@ function renderPlan() {
       const cap = Math.max(baseCap, seats + minEmpty);
       const emptyCount = Math.max(minEmpty, cap - seats);
       const empty = Array.from({ length: emptyCount })
-        .map(() => `<div class="desk"><span class="desk-screen"></span><span class="desk-name">빈 자리</span></div>`)
+        .map(() => `<div class="desk desk-empty"><span class="desk-char desk-char-empty">＋</span><span class="desk-name">빈 자리</span></div>`)
         .join("");
       desks.innerHTML = bossDesk + taken + empty;
     }
@@ -363,9 +518,8 @@ function renderChat(forceBottom = false) {
       const isMe = sender === TEACHER;
       const info = isMe ? { name: TEACHER_NAME, emoji: DEFAULT_EMOJI.teacher } : agentInfo(sender);
       const name = isMe ? TEACHER_NAME : (m.senderName || info.name);
-      const emoji = m.emoji || info.emoji;
       return `<div class="msg ${isMe ? "msg--me" : ""}" data-agent="${esc(sender)}">
-        <div class="msg-ava">${esc(emoji)}</div>
+        <div class="msg-ava">${getCharacterSvg(isMe ? "teacher" : sender)}</div>
         <div class="msg-main">
           <div class="msg-head"><b>${esc(name)}</b><time>${esc(dayLabel(m.ts))} ${esc(timeLabel(m.ts))}</time></div>
           <p>${esc(m.text)}</p>
