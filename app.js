@@ -26,7 +26,7 @@ const firebaseConfig = {
 
 const officeApp = initializeApp(firebaseConfig);
 const db = getDatabase(officeApp);
-const OFFICE = "office";
+const OFFICE = "rooms/ys_103e9c1d2767e9f2835a/office";
 
 /* ── 상수 ─────────────────────────────────────────────── */
 const TEAMS = {

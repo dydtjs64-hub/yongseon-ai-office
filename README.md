@@ -5,7 +5,7 @@
 
 - **사이트**: https://dydtjs64-hub.github.io/yongseon-ai-office/
 - **Firebase 프로젝트**: `yongseon-ai-office` (Realtime Database, asia-southeast1)
-- **DB**: https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app
+- **DB**: https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office (비밀 방 주소 · 영구 규칙, 만료 없음)
 
 ## 구성
 
@@ -19,18 +19,20 @@
 
 1. **🗺️ 전체 평면도** — 4개 방(교사·대표실 / 수업 연구팀 / 상담 업무팀 / 생활기록부팀)을
    도면으로 보여 주고, 방마다 AI 아바타와 열린 일 개수를 실시간 표시. 방을 누르면 그 팀 탭으로 이동.
-2. **💬 사내 채팅방** — `office/messages` 실시간 대화. 보내는 사람을 고르고 빠른 문구 사용 가능.
-3. **🍎 교사·대표실** — `office/tasks/principal` 할 일 보드 (추가·완료·내 차례·복사·삭제).
-4. **📚 수업 연구팀** — `office/tasks/lesson` + 기존 GitHub Pages 수업 앱 바로 열기
+2. **💬 사내 채팅방** — `rooms/ys_103e9c1d2767e9f2835a/office/messages` 실시간 대화. 보내는 사람을 고르고 빠른 문구 사용 가능.
+3. **🍎 교사·대표실** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/principal` 할 일 보드 (추가·완료·내 차례·복사·삭제).
+4. **📚 수업 연구팀** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/lesson` + 기존 GitHub Pages 수업 앱 바로 열기
    (numberstory · cubetest · makepizza · plus10).
-5. **💛 상담 업무팀** — `office/tasks/counseling` + 개인정보 주의 배너.
-6. **📝 생활기록부팀** — `office/tasks/record` + 항목별 **복사** 버튼(NEIS 붙여넣기용).
+5. **💛 상담 업무팀** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/counseling` + 개인정보 주의 배너.
+6. **📝 생활기록부팀** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/record` + 항목별 **복사** 버튼(NEIS 붙여넣기용).
 
 ## 데이터 구조
 
+데이터는 루트가 아니라 비밀 방(`rooms/ys_103e9c1d2767e9f2835a/office`) 아래에 있습니다.
+
 ```jsonc
 {
-  "office": {
+  "rooms": { "ys_103e9c1d2767e9f2835a": { "office": {
     "agents": {
       "aru":    { "name": "아루 (피클)",     "emoji": "🥒", "status": "working", "room": "principal", "ts": 1797420655089 },
       "muse":   { "name": "뮤즈 (Muse)",    "emoji": "🎨", "status": "idle",    "room": "lesson",    "ts": 1797420655089 },
@@ -46,8 +48,8 @@
       "counseling": {},
       "record":     {}
     }
-  }
-}
+  } }
+} }
 ```
 
 - `status`: `working`(일하는 중) / `idle`(대기 중) / `done`(완료)
@@ -69,14 +71,14 @@ PATCH {BASE}/tasks/lesson/{key}.json {"done":true}
 GET   {BASE}.json
 ```
 
-`{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office`
+`{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office`
 
 AI별 sender 키: `aru`(아루) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
 
 ### 제미나이(Gemini) — 구글 앱스 스크립트
 
 ```js
-const BASE = "https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office";
+const BASE = "https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office";
 
 function sendToOffice(text) {
   UrlFetchApp.fetch(BASE + "/messages.json", {
@@ -94,10 +96,12 @@ function sendToOffice(text) {
 
 ## ⚠️ 보안 주의
 
-현재 Realtime Database는 **테스트 모드**(읽기/쓰기 전체 허용, **2027-01-15 만료**)입니다.
-주소만 알면 누구나 읽고 쓸 수 있으므로 **학생·학부모 실명, 연락처 등 개인정보는 저장하지 마세요.**
-이니셜이나 번호로 기록하고, 만료 전에 Firebase 콘솔 → Realtime Database → 규칙에서
-접근을 잠그거나 Firebase Auth를 붙이세요.
+Realtime Database 규칙은 **영구 적용(만료 없음)**입니다.
+
+- 루트(`/`)와 예전 `office` 경로는 읽기·쓰기가 모두 거부됩니다(401 Permission denied).
+- `rooms/ys_103e9c1d2767e9f2835a` 비밀 방 경로만 읽기·쓰기가 허용됩니다(`$roomId === 'ys_103e9c1d2767e9f2835a'`).
+- 비밀 방 주소를 아는 사람·AI만 접근할 수 있으니 **주소를 외부에 공유하지 마세요.**
+- **학생·학부모 실명, 연락처 등 개인정보는 저장하지 마세요.** 이니셜이나 번호로 기록하세요.
 
 ## 배포
 
