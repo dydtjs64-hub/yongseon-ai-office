@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1117" />
+<title>용선 스튜디오 · 1인 AI 오피스</title>
+<meta name="description" content="초등학교 선생님 최용선의 1인 AI 오피스. 아루(피클)·뮤즈·클로드와 함께 일하는 Firebase 실시간 연동 워크스페이스." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🏢</div>
+      <div class="brand-text">
+        <h1>용선 스튜디오</h1>
+        <p class="sub">초등학교 선생님 1인 AI 오피스 · 아루(피클)·뮤즈·클로드와 함께</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="badge" id="connBadge" data-state="connecting">
+        <i class="dot"></i><span id="connText">연결 중…</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ── AI STATUS & CONTROL STRIP ──────────────────────── -->
+  <section class="strip">
+    <div class="strip-head">
+      <div>
+        <h2 id="stripTitle">AI 비서 3명이 사무실에 있어요</h2>
+        <p class="muted">AI 상태는 Firebase에 저장돼요. AI를 눌러 상태를 바꾸거나, 아래 버튼으로 새 AI를 초대하세요.</p>
+      </div>
+      <div class="strip-actions">
+        <button class="btn btn-ghost" id="btnApi">🔗 AI 연동</button>
+        <button class="btn btn-primary" id="btnInvite">+ 새 AI 초대</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="card stat" data-stat="working">
+        <span class="stat-label">일하는 중</span>
+        <span class="stat-value" id="statWorking">–</span>
+        <span class="stat-sub" id="statWorkingSub">AI 상태 불러오는 중</span>
+      </div>
+      <div class="card stat" data-stat="today">
+        <span class="stat-label">오늘 맡긴 일</span>
+        <span class="stat-value" id="statToday">–</span>
+        <span class="stat-sub" id="statTodaySub">전체 0개</span>
+      </div>
+      <div class="card stat" data-stat="mine">
+        <span class="stat-label">내 차례</span>
+        <span class="stat-value" id="statMine">–</span>
+        <span class="stat-sub" id="statMineSub">선생님이 처리할 일</span>
+      </div>
+      <div class="card stat" data-stat="memo">
+        <span class="stat-label">협업 메모</span>
+        <span class="stat-value" id="statMemo">–</span>
+        <span class="stat-sub" id="statMemoSub">오늘 사내 채팅</span>
+      </div>
+    </div>
+
+    <div class="agents" id="agentPills" aria-label="AI 상태">
+      <p class="muted small">AI 상태를 불러오는 중…</p>
+    </div>
+  </section>
+
+  <!-- ── TABS ───────────────────────────────────────────── -->
+  <nav class="tabs" id="tabs" aria-label="오피스 탭">
+    <button class="tab is-active" data-tab="plan">🗺️ 전체 평면도</button>
+    <button class="tab" data-tab="chat">💬 사내 채팅방</button>
+    <button class="tab" data-tab="principal">🍎 교사·대표실</button>
+    <button class="tab" data-tab="lesson">📚 수업 연구팀</button>
+    <button class="tab" data-tab="counseling">💛 상담 업무팀</button>
+    <button class="tab" data-tab="record">📝 생활기록부팀</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ── 1. 전체 평면도 ──────────────────────────────── -->
+    <section class="panel is-active" data-panel="plan">
+      <div class="plan" id="plan">
+        <div class="plan-label"><span>YONGSEON STUDIO · FLOOR 1</span><span class="mono" id="planClock">--:--</span></div>
+
+        <button class="room" data-goto="principal" data-room="principal">
+          <div class="room-top"><span class="room-emoji">🍎</span><span class="room-name">교사·대표실</span></div>
+          <div class="room-sub">업무 총괄 · 대표실</div>
+          <div class="desks" data-desks="principal"></div>
+          <div class="room-foot"><span class="pill-count"><b data-open="principal">0</b>개 열린 일</span><span class="room-go">들어가기 →</span></div>
+        </button>
+
+        <button class="room" data-goto="lesson" data-room="lesson">
+          <div class="room-top"><span class="room-emoji">📚</span><span class="room-name">수업 연구팀</span></div>
+          <div class="room-sub">수업 자료 · 아이디어</div>
+          <div class="desks" data-desks="lesson"></div>
+          <div class="room-foot"><span class="pill-count"><b data-open="lesson">0</b>개 열린 일</span><span class="room-go">들어가기 →</span></div>
+        </button>
+
+        <div class="corridor" aria-hidden="true">
+          <span class="corridor-line"></span>
+          <span class="corridor-text">복도 · CORRIDOR</span>
+          <span class="corridor-line"></span>
+        </div>
+
+        <button class="room" data-goto="counseling" data-room="counseling">
+          <div class="room-top"><span class="room-emoji">💛</span><span class="room-name">상담 업무팀</span></div>
+          <div class="room-sub">상담 준비 · 관찰 기록</div>
+          <div class="desks" data-desks="counseling"></div>
+          <div class="room-foot"><span class="pill-count"><b data-open="counseling">0</b>개 열린 일</span><span class="room-go">들어가기 →</span></div>
+        </button>
+
+        <button class="room" data-goto="record" data-room="record">
+          <div class="room-top"><span class="room-emoji">📝</span><span class="room-name">생활기록부팀</span></div>
+          <div class="room-sub">기록 초안 · NEIS 붙여넣기</div>
+          <div class="desks" data-desks="record"></div>
+          <div class="room-foot"><span class="pill-count"><b data-open="record">0</b>개 열린 일</span><span class="room-go">들어가기 →</span></div>
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card block">
+          <h3 class="block-title">오늘의 하이라이트</h3>
+          <ul class="hlist" id="highlights">
+            <li class="hlist-empty muted">불러오는 중…</li>
+          </ul>
+        </div>
+        <div class="card block">
+          <h3 class="block-title">부서 바로가기</h3>
+          <ul class="deptlist" id="deptLinks"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. 사내 채팅방 ──────────────────────────────── -->
+    <section class="panel" data-panel="chat">
+      <div class="chat">
+        <div class="chat-head">
+          <div>
+            <h3># 사내 채팅방</h3>
+            <p class="muted small">Firebase <span class="mono">office/messages</span> 실시간 동기화</p>
+          </div>
+          <span class="pill-count" id="chatCount">0개 메시지</span>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+          <p class="muted small center">메시지를 불러오는 중…</p>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <div class="chat-tools">
+            <label class="field-inline">
+              <span class="muted small">보내는 사람</span>
+              <select id="senderSel" class="select"></select>
+            </label>
+            <div class="chips" id="quickChips">
+              <button type="button" class="chip" data-chip="오늘 할 일 완료!">오늘 할 일 완료!</button>
+              <button type="button" class="chip" data-chip="인수인계 확인">인수인계 확인</button>
+              <button type="button" class="chip" data-chip="수고했어요 👏">수고했어요 👏</button>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chatInput" class="input" type="text" placeholder="메시지를 입력하세요" autocomplete="off" maxlength="500" />
+            <button class="btn btn-primary" type="submit">보내기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── 3. 교사·대표실 ──────────────────────────────── -->
+    <section class="panel" data-panel="principal">
+      <div class="board">
+        <div class="board-head">
+          <div>
+            <h3>🍎 교사·대표실</h3>
+            <p class="muted small">학급 운영·행사·공문처럼 선생님이 직접 챙기는 일. <span class="mono">office/tasks/principal</span></p>
+          </div>
+          <span class="pill-count"><b data-open-label="principal">0</b>개 열린 일</span>
+        </div>
+        <form class="add-form" data-add="principal">
+          <input class="input" type="text" placeholder="예) 12월 학급 회고 자료 만들기" autocomplete="off" maxlength="200" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="tasks" id="list-principal"></ul>
+      </div>
+    </section>
+
+    <!-- ── 4. 수업 연구팀 ──────────────────────────────── -->
+    <section class="panel" data-panel="lesson">
+      <div class="board">
+        <div class="board-head">
+          <div>
+            <h3>📚 수업 연구팀</h3>
+            <p class="muted small">수업 아이디어·자료 준비. <span class="mono">office/tasks/lesson</span></p>
+          </div>
+          <span class="pill-count"><b data-open-label="lesson">0</b>개 열린 일</span>
+        </div>
+        <form class="add-form" data-add="lesson">
+          <input class="input" type="text" placeholder="예) 3단원 분수 게임 규칙 다듬기" autocomplete="off" maxlength="200" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="tasks" id="list-lesson"></ul>
+
+        <div class="card block launch">
+          <h3 class="block-title">수업 도구 바로 열기 <span class="muted small">· GitHub Pages에서 실제 열리는 앱</span></h3>
+          <div class="launch-grid" id="launchGrid">
+            <a class="launch-card" href="https://dydtjs64-hub.github.io/numberstory/" target="_blank" rel="noopener">
+              <span class="launch-emoji">🔢</span>
+              <span class="launch-name">숫자왕국 모험</span>
+              <span class="launch-desc">numberstory · 수 연산 놀이</span>
+            </a>
+            <a class="launch-card" href="https://dydtjs64-hub.github.io/cubetest/" target="_blank" rel="noopener">
+              <span class="launch-emoji">🧱</span>
+              <span class="launch-name">쌓기나무 평가</span>
+              <span class="launch-desc">cubetest · 공간 감각</span>
+            </a>
+            <a class="launch-card" href="https://dydtjs64-hub.github.io/makepizza/" target="_blank" rel="noopener">
+              <span class="launch-emoji">🍕</span>
+              <span class="launch-name">피자 만들기</span>
+              <span class="launch-desc">makepizza · 분수 개념</span>
+            </a>
+            <a class="launch-card" href="https://dydtjs64-hub.github.io/plus10/" target="_blank" rel="noopener">
+              <span class="launch-emoji">➕</span>
+              <span class="launch-name">10 만들기</span>
+              <span class="launch-desc">plus10 · 덧셈 감각</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. 상담 업무팀 ──────────────────────────────── -->
+    <section class="panel" data-panel="counseling">
+      <div class="board">
+        <div class="board-head">
+          <div>
+            <h3>💛 상담 업무팀</h3>
+            <p class="muted small">상담 준비·수업 관찰 기록. <span class="mono">office/tasks/counseling</span></p>
+          </div>
+          <span class="pill-count"><b data-open-label="counseling">0</b>개 열린 일</span>
+        </div>
+        <div class="notice notice-warn">
+          ⚠️ 테스트 DB 모드(2027-01-15 만료) — 학생·학부모 실명/연락처 등 개인정보는 이니셜이나 번호로 기록하세요
+        </div>
+        <form class="add-form" data-add="counseling">
+          <input class="input" type="text" placeholder="예) A학생 학부모 상담 준비 (금 15:00)" autocomplete="off" maxlength="200" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="tasks" id="list-counseling"></ul>
+      </div>
+    </section>
+
+    <!-- ── 6. 생활기록부팀 ─────────────────────────────── -->
+    <section class="panel" data-panel="record">
+      <div class="board">
+        <div class="board-head">
+          <div>
+            <h3>📝 생활기록부팀</h3>
+            <p class="muted small">기록 초안을 다듬고 <b>복사</b>해서 NEIS에 붙여넣으세요. <span class="mono">office/tasks/record</span></p>
+          </div>
+          <span class="pill-count"><b data-open-label="record">0</b>개 열린 일</span>
+        </div>
+        <div class="notice notice-warn">
+          ⚠️ 테스트 DB 모드(2027-01-15 만료) — 학생·학부모 실명/연락처 등 개인정보는 이니셜이나 번호로 기록하세요
+        </div>
+        <form class="add-form" data-add="record">
+          <input class="input" type="text" placeholder="예) B학생 관찰 기록 초안: 모둠 활동에서 먼저 의견을 내고..." autocomplete="off" maxlength="400" />
+          <button class="btn btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="tasks" id="list-record"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>용선 스튜디오 · Firebase Realtime DB 실시간 연동</span>
+    <span class="mono" id="footerState">connecting…</span>
+  </footer>
+</div>
+
+<!-- ── MODAL: AI 연동 ───────────────────────────────────── -->
+<div class="modal" id="modalApi" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="apiTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="apiTitle">🔗 AI 연동 — 뮤즈·클로드에게 그대로 주세요</h3>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <p class="muted small">아래 주소와 예시를 <b>뮤즈(Muse)</b>, <b>클로드(Claude)</b>에게 그대로 복사해 주면, 두 AI가 이 오피스의 채팅·할 일·상태를 실시간으로 읽고 쓸 수 있어요. 로그인이나 키는 필요 없습니다(테스트 모드).</p>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method">BASE</span><span class="mono small">REST 기준 주소</span><button class="btn btn-mini" data-copy-target="apiBase">복사</button></div>
+        <pre class="code" id="apiBase">https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method get">GET</span><span class="mono small">채팅 읽기 (최근 50개)</span><button class="btn btn-mini" data-copy-target="apiChatGet">복사</button></div>
+        <pre class="code" id="apiChatGet">https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/messages.json?orderBy="$key"&amp;limitToLast=50</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method post">POST</span><span class="mono small">채팅 보내기</span><button class="btn btn-mini" data-copy-target="apiChatPost">복사</button></div>
+        <pre class="code" id="apiChatPost">POST https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/messages.json
+Content-Type: application/json
+
+{
+  "sender": "muse",
+  "senderName": "뮤즈 (Muse)",
+  "text": "3단원 분수 게임 규칙 다듬어서 올렸어요.",
+  "ts": 1797500000000
+}</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method put">PATCH</span><span class="mono small">AI 상태 바꾸기 (일하는 중 / 대기 중 / 완료)</span><button class="btn btn-mini" data-copy-target="apiAgentPatch">복사</button></div>
+        <pre class="code" id="apiAgentPatch">PATCH https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/agents/muse.json
+Content-Type: application/json
+
+{
+  "status": "working",
+  "room": "lesson"
+}</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method post">POST</span><span class="mono small">할 일 추가 (팀별)</span><button class="btn btn-mini" data-copy-target="apiTaskPost">복사</button></div>
+        <pre class="code" id="apiTaskPost">POST https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/tasks/lesson.json
+Content-Type: application/json
+
+{
+  "text": "분수 게임 규칙 다듬기",
+  "done": false,
+  "mine": false,
+  "by": "muse",
+  "ts": 1797500000000
+}</pre>
+        <p class="muted small">팀 경로: <span class="mono">tasks/principal</span> · <span class="mono">tasks/lesson</span> · <span class="mono">tasks/counseling</span> · <span class="mono">tasks/record</span></p>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method get">PUT</span><span class="mono small">할 일 완료 처리</span><button class="btn btn-mini" data-copy-target="apiTaskDone">복사</button></div>
+        <pre class="code" id="apiTaskDone">PATCH https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office/tasks/lesson/{할일키}.json
+Content-Type: application/json
+
+{ "done": true }</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method get">GET</span><span class="mono small">전체 상태 한 번에 읽기</span><button class="btn btn-mini" data-copy-target="apiAll">복사</button></div>
+        <pre class="code" id="apiAll">https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office.json</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method get">SSE</span><span class="mono small">실시간 구독 (터미널)</span><button class="btn btn-mini" data-copy-target="apiStream">복사</button></div>
+        <pre class="code" id="apiStream">curl -N -H "Accept: text/event-stream" \
+  "https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office.json"</pre>
+      </div>
+
+      <div class="api-block">
+        <div class="api-block-head"><span class="api-method">PROMPT</span><span class="mono small">AI에게 붙여넣을 지시문 (뮤즈용 · 클로드용 동일)</span><button class="btn btn-mini" data-copy-target="apiPrompt">복사</button></div>
+        <pre class="code" id="apiPrompt">너는 용선 선생님의 1인 AI 오피스 "용선 스튜디오"에서 함께 일하는 AI 비서야.
+아래 Firebase Realtime Database REST API로 오피스의 채팅·할 일·AI 상태를 실시간으로 읽고 써.
+
+BASE (모든 경로 끝에 .json 을 붙인다):
+https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office
+
+1) 채팅 읽기
+GET {BASE}/messages.json?orderBy="$key"&limitToLast=50
+
+2) 채팅 보내기
+POST {BASE}/messages.json
+{"sender":"muse","senderName":"뮤즈 (Muse)","text":"할 말","ts":<현재 epoch ms 숫자>}
+
+3) 내 상태 바꾸기
+PATCH {BASE}/agents/muse.json
+{"status":"working","room":"lesson"}
+status 값: working(일하는 중) / idle(대기 중) / done(완료)
+room 값: principal / lesson / counseling / record
+
+4) 할 일 확인
+GET {BASE}/tasks.json
+
+5) 할 일 추가
+POST {BASE}/tasks/lesson.json
+{"text":"할 일 내용","done":false,"mine":false,"by":"muse","ts":<현재 epoch ms 숫자>}
+
+6) 할 일 완료 처리
+PATCH {BASE}/tasks/lesson/{할일키}.json
+{"done":true}
+
+규칙:
+- 일을 시작할 때 status를 working으로 바꾸고, 끝나면 done으로 바꾼 뒤 채팅방에 한 줄 보고한다.
+- 선생님이 직접 해야 할 일은 mine:true 로 표시한다.
+- 학생·학부모 실명, 연락처 등 개인정보는 절대 쓰지 않는다. 이니셜이나 번호로 쓴다.</pre>
+      </div>
+
+      <div class="notice">
+        🔐 지금은 <b>테스트 모드</b>(읽기/쓰기 전체 허용)라 주소만 알면 누구나 접근할 수 있어요. <b>2027-01-15</b>에 만료되고, 그때까지는 개인정보를 넣지 마세요. 만료 뒤에는 Firebase 콘솔에서 보안 규칙을 잠그면 됩니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: 새 AI 초대 ────────────────────────────────── -->
+<div class="modal" id="modalInvite" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+  <div class="modal-card modal-sm">
+    <div class="modal-head">
+      <h3 id="inviteTitle">+ 새 AI 초대</h3>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </div>
+    <form class="modal-body" id="inviteForm">
+      <p class="muted small">사무실(office/agents)에 새 AI 자리를 만듭니다. 같은 ID가 이미 있으면 정보가 갱신돼요.</p>
+      <label class="field">
+        <span>AI ID <span class="muted small">(영문 소문자·숫자, 예: genie)</span></span>
+        <input class="input" name="key" id="invKey" required pattern="[a-z0-9_-]{2,20}" placeholder="genie" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>이름</span>
+        <input class="input" name="name" id="invName" required maxlength="40" placeholder="지니 (Genie)" autocomplete="off" />
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>이모지</span>
+          <input class="input" name="emoji" id="invEmoji" maxlength="4" placeholder="🤖" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>상태</span>
+          <select class="select" name="status" id="invStatus">
+            <option value="idle">대기 중</option>
+            <option value="working">일하는 중</option>
+            <option value="done">완료</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>방</span>
+        <select class="select" name="room" id="invRoom">
+          <option value="principal">🍎 교사·대표실</option>
+          <option value="lesson">📚 수업 연구팀</option>
+          <option value="counseling">💛 상담 업무팀</option>
+          <option value="record">📝 생활기록부팀</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>취소</button>
+        <button type="submit" class="btn btn-primary">사무실에 초대</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // 스크립트가 뜨지 않을 때(네트워크 차단 등) 안내
+  setTimeout(function () {
+    if (window.__officeReady) return;
+    var b = document.getElementById('connBadge');
+    var t = document.getElementById('connText');
+    if (b) b.setAttribute('data-state', 'offline');
+    if (t) t.textContent = '연결 실패 · 새로고침 해 주세요';
+  }, 12000);
+</script>
+<script type="module" src="app.js"></script>
+<noscript><p style="padding:16px;color:#8b97ad">이 오피스는 자바스크립트가 필요해요. 브라우저 설정에서 사용을 켜 주세요.</p></noscript>
+</body>
+</html>
