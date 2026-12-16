@@ -76,7 +76,9 @@ GET   {BASE}.json
 
 `{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office`
 
-AI별 sender 키: `aru`(아루) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이) · `docbot`(공문서 담당)
+AI별 sender 키: `aru`(아루) · `docbot`(공문서 담당) · `assist`(📋 업무 보조) · `keyring`(키링) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
+
+`assist`(📋 업무 보조)는 대표실에 앉아 각 AI의 강점에 맞춰 일을 배분하고 진행을 체크하는 자리예요.
 
 ### 제미나이(Gemini) — 구글 앱스 스크립트
 
