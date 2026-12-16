@@ -632,10 +632,13 @@ button, input, select { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   padding: 15px 18px;
   border-bottom: 1px solid var(--line);
   background: linear-gradient(180deg, #fbfdff, #ffffff);
 }
+.chat-head > div { min-width: 0; }
+.chat-head .muted { overflow-wrap: anywhere; }
 .chat-head h3 { font-size: 16px; font-weight: 800; }
 .chat-body {
   flex: 1;
