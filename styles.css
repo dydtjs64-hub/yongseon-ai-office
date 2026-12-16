@@ -337,14 +337,14 @@ button, input, select { font: inherit; color: inherit; }
 .plan {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr 46px 1fr 1fr;
-  grid-template-rows: minmax(150px, auto) 40px minmax(150px, auto);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(150px, auto) 38px minmax(150px, auto);
   grid-template-areas:
-    "p p corr l l"
-    "corr corr corr corr corr"
-    "s s corr r r";
+    "p l"
+    "corr corr"
+    "s r";
   gap: 0;
-  padding: 16px;
+  padding: 34px 16px 16px;
   border-radius: 20px;
   border: 1px solid var(--line);
   background-color: #10151f;
@@ -357,7 +357,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .plan-label {
   position: absolute;
-  inset: 8px 14px auto 14px;
+  inset: 10px 18px auto 18px;
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
@@ -373,14 +373,14 @@ button, input, select { font: inherit; color: inherit; }
   flex-direction: column;
   gap: 6px;
   padding: 14px;
-  margin: 12px 5px;
+  margin: 10px 6px;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: linear-gradient(165deg, #1c2333, #161c28);
   cursor: pointer;
   text-align: left;
   transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease, background .16s ease;
-  min-height: 132px;
+  min-height: 138px;
   overflow: hidden;
 }
 .room::before {
@@ -474,9 +474,10 @@ button, input, select { font: inherit; color: inherit; }
 .room:hover .room-go { opacity: 1; }
 
 .corridor {
+  grid-area: corr;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 0 8px;
   pointer-events: none;
 }
@@ -962,11 +963,10 @@ button, input, select { font: inherit; color: inherit; }
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
     grid-template-areas: "p l" "s r";
-    padding: 12px;
+    padding: 30px 12px 12px;
     gap: 0;
   }
-  .corridor { display: none; }
-  .room { margin: 5px; padding: 12px; min-height: 124px; }
+  .corridor { display: none; }  .room { margin: 5px; padding: 12px; min-height: 124px; }
   .room-name { font-size: 13.5px; }
   .grid-2 { grid-template-columns: 1fr; }
   .chat { height: min(70vh, 560px); min-height: 380px; }
