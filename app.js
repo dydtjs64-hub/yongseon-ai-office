@@ -446,15 +446,28 @@ function renderAllBoards() {
 }
 
 /* ── 탭 ───────────────────────────────────────────────── */
+// 탭을 바꿔도 보던 자리를 그대로 둔다 (맨 위로 튀지 않게, 새 패널이 짧으면 끝까지만)
+function keepScroll(y) {
+  const put = () => {
+    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo(0, Math.min(Math.max(0, y), max));
+  };
+  put();
+  requestAnimationFrame(put);
+}
+
 function setTab(name, push = true) {
+  const prevY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
   const valid = ["plan", "chat", ...TEAM_KEYS].includes(name) ? name : "plan";
   $$(".tab").forEach((t) => t.classList.toggle("is-active", t.dataset.tab === valid));
-  $$(".panel").forEach((p) => p.classList.toggle("is-active", p.dataset.panel === valid));
+  // 새 패널을 먼저 켜고 옛 패널을 끈다 — 잠깐이라도 페이지 높이가 0이 되면 브라우저가 스크롤을 맨 위로 되돌린다
+  $$(".panel").forEach((p) => { if (p.dataset.panel === valid) p.classList.add("is-active"); });
+  $$(".panel").forEach((p) => { if (p.dataset.panel !== valid) p.classList.remove("is-active"); });
   if (push && location.hash !== `#${valid}`) {
     history.replaceState(null, "", `#${valid}`);
   }
   if (valid === "chat") requestAnimationFrame(() => renderChat(true));
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  keepScroll(prevY);
 }
 
 /* ── 모달 ─────────────────────────────────────────────── */
