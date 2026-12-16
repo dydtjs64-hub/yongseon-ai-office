@@ -279,6 +279,7 @@ button, input, select { font: inherit; color: inherit; }
 .agent[data-status="working"] .agent-meta b { color: #7ef0c4; }
 .agent[data-status="idle"] .agent-meta b { color: #8ee7f5; }
 .agent[data-status="done"] .agent-meta b { color: #c9b8fd; }
+.agent-role { display: block; font-size: 10.5px; color: #6b7689; margin-top: 1px; }
 
 /* ── TABS ─────────────────────────────────────────────── */
 .tabs {
@@ -891,6 +892,25 @@ button, input, select { font: inherit; color: inherit; }
 }
 .code::-webkit-scrollbar { height: 7px; }
 .code::-webkit-scrollbar-thumb { background: #2b3348; border-radius: 4px; }
+
+.api-agents { display: flex; flex-direction: column; gap: 1px; }
+.api-agents li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.api-agents li + li { border-top: 1px solid var(--line-soft); }
+.api-agents .k {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #a5f3fc;
+  min-width: 58px;
+}
+.api-agents .n { flex: 1; }
+.api-agents .r { color: var(--muted); font-size: 11.5px; }
 
 .field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--text-dim); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

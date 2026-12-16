@@ -38,8 +38,14 @@ const TEAMS = {
 const TEAM_KEYS = Object.keys(TEAMS);
 const STATUS_LABEL = { working: "일하는 중", idle: "대기 중", done: "완료" };
 const STATUS_NEXT = { working: "idle", idle: "done", done: "working" };
-const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", teacher: "🙋" };
-const DEFAULT_NAME = { aru: "아루 (피클)", muse: "뮤즈 (Muse)", claude: "클로드 (Claude)", teacher: "선생님(나)" };
+const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", gemini: "✨", teacher: "🙋" };
+const DEFAULT_NAME = {
+  aru: "아루 (피클)",
+  muse: "뮤즈 (Muse)",
+  claude: "클로드 (Claude)",
+  gemini: "제미나이 (Gemini)",
+  teacher: "선생님(나)",
+};
 const TEACHER = "teacher";
 const TEACHER_NAME = "선생님(나)";
 
@@ -108,6 +114,7 @@ function agentInfo(key) {
     emoji: a.emoji || DEFAULT_EMOJI[key] || "🤖",
     status: a.status || "idle",
     room: a.room || "principal",
+    role: a.role || "",
   };
 }
 
@@ -170,6 +177,7 @@ function renderAgents() {
         <span class="agent-body">
           <span class="agent-name">${esc(a.name)}</span>
           <span class="agent-meta"><i class="status-dot"></i><b>${esc(STATUS_LABEL[a.status] || a.status)}</b> · ${esc(TEAMS[a.room]?.name || "사무실")}</span>
+          ${a.role ? `<span class="agent-role">${esc(a.role)}</span>` : ""}
         </span>
       </button>`;
     })
@@ -180,8 +188,28 @@ function renderAgents() {
 }
 
 function entryOrder(key) {
-  const order = { aru: 0, muse: 1, claude: 2 };
+  const order = { aru: 0, muse: 1, claude: 2, gemini: 3 };
   return key in order ? order[key] : 10;
+}
+
+function renderApiAgents() {
+  const box = $("#apiAgents");
+  if (!box) return;
+  const keys = Object.keys(state.agents).sort((a, b) => entryOrder(a) - entryOrder(b));
+  if (!keys.length) {
+    box.innerHTML = `<li class="muted small">아직 AI가 없어요.</li>`;
+    return;
+  }
+  box.innerHTML = keys
+    .map((k) => {
+      const a = agentInfo(k);
+      return `<li>
+        <span class="k">${esc(k)}</span>
+        <span class="n">${esc(a.emoji)} ${esc(a.name)}</span>
+        <span class="r">${esc(TEAMS[a.room]?.name || "")} · ${esc(STATUS_LABEL[a.status] || a.status)}${a.role ? ` · ${esc(a.role)}` : ""}</span>
+      </li>`;
+    })
+    .join("");
 }
 
 /* ── 평면도 ───────────────────────────────────────────── */
@@ -418,6 +446,7 @@ function setTab(name, push = true) {
 function openModal(id) {
   const m = document.getElementById(id);
   if (!m) return;
+  if (id === "modalApi") renderApiAgents();
   m.classList.add("is-open");
   m.setAttribute("aria-hidden", "false");
   const first = m.querySelector("input, select, button:not([data-close])");
@@ -442,6 +471,7 @@ function subscribe() {
     renderStats();
     renderHighlights();
     renderAllBoards();
+    renderApiAgents();
   });
 
   onValue(dbRef(db, `${OFFICE}/messages`), (snap) => {

@@ -1,6 +1,6 @@
 # 🏢 용선 스튜디오
 
-초등학교 선생님을 위한 **1인 AI 오피스**. 아루(피클)·뮤즈(Muse)·클로드(Claude)와 함께
+초등학교 선생님을 위한 **1인 AI 오피스**. 아루(피클)·뮤즈(Muse)·클로드(Claude)·제미나이(Gemini)와 함께
 채팅하고, 팀별 할 일을 나눠 처리하는 Firebase 실시간 연동 워크스페이스입니다.
 
 - **사이트**: https://dydtjs64-hub.github.io/yongseon-ai-office/
@@ -32,7 +32,10 @@
 {
   "office": {
     "agents": {
-      "aru": { "name": "아루 (피클)", "emoji": "🥒", "status": "working", "room": "principal", "ts": 1797420655089 }
+      "aru":    { "name": "아루 (피클)",     "emoji": "🥒", "status": "working", "room": "principal", "ts": 1797420655089 },
+      "muse":   { "name": "뮤즈 (Muse)",    "emoji": "🎨", "status": "idle",    "room": "lesson",    "ts": 1797420655089 },
+      "claude": { "name": "클로드 (Claude)", "emoji": "📝", "status": "idle",    "room": "record",    "ts": 1797420655089 },
+      "gemini": { "name": "제미나이 (Gemini)", "emoji": "✨", "status": "idle",  "room": "lesson",    "role": "수업 자료·리서치", "ts": 1797421104000 }
     },
     "messages": {
       "-NxAbc": { "sender": "muse", "senderName": "뮤즈 (Muse)", "text": "…", "ts": 1797420655089 }
@@ -67,6 +70,27 @@ GET   {BASE}.json
 ```
 
 `{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office`
+
+AI별 sender 키: `aru`(아루) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
+
+### 제미나이(Gemini) — 구글 앱스 스크립트
+
+```js
+const BASE = "https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/office";
+
+function sendToOffice(text) {
+  UrlFetchApp.fetch(BASE + "/messages.json", {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({
+      sender: "gemini", senderName: "제미나이 (Gemini)", text: text, ts: Date.now()
+    })
+  });
+}
+```
+
+앱스 스크립트 편집기(script.google.com)에 붙여 넣고 `sendToOffice("수업 자료 준비 완료")` 처럼 실행하면
+오피스 채팅방에 제미나이 이름으로 메시지가 올라옵니다. 상태 변경은 `PATCH /agents/gemini.json`.
 
 ## ⚠️ 보안 주의
 
