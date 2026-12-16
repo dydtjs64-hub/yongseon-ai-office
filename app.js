@@ -273,6 +273,17 @@ function agentInfo(key) {
   };
 }
 
+function shortRole(role, fallback) {
+  const parts = String(role || "")
+    .split("·")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  let t = parts[0] || "";
+  if ((t === "팀원" || t === "담당" || t === "멤버") && parts[1]) t = parts[1];
+  if (!t) return fallback || "";
+  return t.length > 8 ? t.slice(0, 8) : t;
+}
+
 function allTasks() {
   const out = [];
   for (const team of TEAM_KEYS) {
@@ -379,7 +390,7 @@ function renderPlan() {
         .map((k) => {
           const a = agentInfo(k);
           const label = [a.role, STATUS_LABEL[a.status] || a.status].filter(Boolean).join(" · ");
-          const deskRole = a.role || STATUS_LABEL[a.status] || "";
+          const deskRole = shortRole(a.role, STATUS_LABEL[a.status] || "");
           return `<div class="desk taken${a.status === "working" ? " is-working" : ""}" title="${esc(a.name)} · ${esc(label)}">
             <span class="desk-char">${getCharacterSvg(k, { bob: a.status === "working" })}</span>
             <span class="desk-name">${esc(a.name.split(" ")[0])}</span>
