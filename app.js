@@ -38,7 +38,7 @@ const TEAMS = {
 const TEAM_KEYS = Object.keys(TEAMS);
 const STATUS_LABEL = { working: "일하는 중", idle: "대기 중", done: "완료" };
 const STATUS_NEXT = { working: "idle", idle: "done", done: "working" };
-const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", gemini: "✨", docbot: "📄", keyring: "🔑", assist: "📋", teacher: "🙋" };
+const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", gemini: "✨", docbot: "📄", keyring: "🔑", assist: "📋", counsel: "💛", teacher: "🙋" };
 const DEFAULT_NAME = {
   aru: "아루 (피클)",
   muse: "뮤즈 (Muse)",
@@ -47,6 +47,7 @@ const DEFAULT_NAME = {
   docbot: "공문서 담당",
   keyring: "키링",
   assist: "업무 보조",
+  counsel: "상담 담당",
   teacher: "대표 (나)",
 };
 const TEACHER = "teacher";
@@ -62,6 +63,7 @@ const CHAR_SET = {
   muse:    { body: "#ffa8bb", body2: "#ffe1e7", line: "#c4576f", cheek: "#f4657f", kind: "bunny" },
   claude:  { body: "#f0a97f", body2: "#ffe6d2", line: "#b9693a", cheek: "#f08872", kind: "bookfox" },
   gemini:  { body: "#7fe0ea", body2: "#e4dcff", line: "#2f97a8", cheek: "#f59bb6", kind: "star" },
+  counsel: { body: "#ffd982", body2: "#fff5d6", line: "#b98a1e", cheek: "#f58fa8", kind: "counsel" },
   generic: { body: "#a9c2de", body2: "#e9f1fa", line: "#5c7699", cheek: "#f59b9b", kind: "generic" },
 };
 
@@ -144,6 +146,23 @@ function getCharacterSvg(key, opts) {
       `<g transform="rotate(18 75 67)">` +
         `<rect x="72" y="55" width="6" height="16" rx="2.6" fill="#d79a53" stroke="#b47c3a" stroke-width="1.4"/>` +
         `<path d="M72 71 h6 l-1.6 8.5 h-2.8 Z" fill="#8b78e0" stroke="#6f5cc9" stroke-width="1.2" stroke-linejoin="round"/>` +
+      `</g>`;
+  } else if (o.kind === "counsel") {
+    // 상담 담당: 노란 롭이어 토끼 + 보라 리본 + 하트 말풍선 배지
+    back =
+      `<path d="M33 30 C20 30 9 42 8 60 C7.6 69 15.5 72 19 63 C22 54 25 42 36 36 Z" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2.2" stroke-linejoin="round"/>` +
+      `<path d="M31 34 C22 36 15 45 14 58 C14 62 17 63 19 58 C21 50 25 41 32 37 Z" fill="#ffe7ef"/>` +
+      `<path d="M67 30 C80 30 91 42 92 60 C92.4 69 84.5 72 81 63 C78 54 75 42 64 36 Z" fill="${o.body}" stroke="${s}" stroke-opacity=".4" stroke-width="2.2" stroke-linejoin="round"/>` +
+      `<path d="M69 34 C78 36 85 45 86 58 C86 62 83 63 81 58 C79 50 75 41 68 37 Z" fill="#ffe7ef"/>`;
+    front =
+      `<g>` +
+        `<path d="M50 26 C44 20 37 19 35 24 C33 29 41 33 50 28 Z" fill="#b9a4f7" stroke="#7c5cf0" stroke-width="1.8" stroke-linejoin="round"/>` +
+        `<path d="M50 26 C56 20 63 19 65 24 C67 29 59 33 50 28 Z" fill="#b9a4f7" stroke="#7c5cf0" stroke-width="1.8" stroke-linejoin="round"/>` +
+        `<circle cx="50" cy="27" r="3.6" fill="#8b6ff0" stroke="#7c5cf0" stroke-width="1.6"/>` +
+      `</g>` +
+      `<g>` +
+        `<path d="M64 68 h20 a5 5 0 0 1 5 5 v8 a5 5 0 0 1 -5 5 h-11 l-5 4.5 v-4.5 h-4 a5 5 0 0 1 -5 -5 v-8 a5 5 0 0 1 5 -5 z" fill="#ffffff" stroke="#8b6ff0" stroke-width="2" stroke-linejoin="round"/>` +
+        `<path d="M74 80 C71.4 77.9 69.6 76.4 69.6 74.6 C69.6 73.3 70.6 72.4 71.8 72.4 C72.6 72.4 73.4 72.9 74 73.8 C74.6 72.9 75.4 72.4 76.2 72.4 C77.4 72.4 78.4 73.3 78.4 74.6 C78.4 76.4 76.6 77.9 74 80 Z" fill="#f472b6"/>` +
       `</g>`;
   } else if (o.kind === "bookfox") {
     back =
@@ -354,7 +373,7 @@ function renderAgents() {
 }
 
 function entryOrder(key) {
-  const order = { aru: 0, docbot: 1, assist: 2, keyring: 3, muse: 4, claude: 5, gemini: 6 };
+  const order = { aru: 0, docbot: 1, assist: 2, keyring: 3, muse: 4, claude: 5, gemini: 6, counsel: 7 };
   return key in order ? order[key] : 10;
 }
 
@@ -390,10 +409,15 @@ function renderPlan() {
         .map((k) => {
           const a = agentInfo(k);
           const label = [a.role, STATUS_LABEL[a.status] || a.status].filter(Boolean).join(" · ");
-          const deskRole = shortRole(a.role, STATUS_LABEL[a.status] || "");
+          const deskName = a.name.split(" ")[0];
+          let deskRole = shortRole(a.role, STATUS_LABEL[a.status] || "");
+          // 이름과 직책이 같은 말로 겹치면(예: 공문서/공문서, 업무+보조) 상태를 대신 보여 준다
+          if (deskRole && (deskRole === deskName || deskRole === a.name || `${deskName} ${deskRole}` === a.name)) {
+            deskRole = STATUS_LABEL[a.status] || "";
+          }
           return `<div class="desk taken${a.status === "working" ? " is-working" : ""}" title="${esc(a.name)} · ${esc(label)}">
             <span class="desk-char">${getCharacterSvg(k, { bob: a.status === "working" })}</span>
-            <span class="desk-name">${esc(a.name.split(" ")[0])}</span>
+            <span class="desk-name">${esc(deskName)}</span>
             <span class="desk-role">${esc(deskRole)}</span>
           </div>`;
         })

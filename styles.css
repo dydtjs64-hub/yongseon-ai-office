@@ -695,6 +695,7 @@ button, input, select { font: inherit; color: inherit; }
 .msg[data-agent="docbot"] p { border-left: 3px solid #7cc4ef; }
 .msg[data-agent="assist"] p { border-left: 3px solid #b0a3ef; }
 .msg[data-agent="keyring"] p { border-left: 3px solid #f7b58c; }
+.msg[data-agent="counsel"] p { border-left: 3px solid #f7cf6a; }
 .msg--me p { border-left: none; }
 
 .chat-form {
