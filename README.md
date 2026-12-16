@@ -3,7 +3,7 @@
 **대표**(최용선)를 위한 **1인 AI 오피스**. 팀장 아루(피클)·뮤즈(Muse)·클로드(Claude)·제미나이(Gemini)와 함께
 채팅하고, 팀별 할 일을 나눠 처리하는 Firebase 실시간 연동 워크스페이스입니다.
 
-- **사무실 직책**: 대표 — 최용선(나) · 팀장 — 아루(피클, 업무 총괄) · 팀원 — 뮤즈·클로드·제미나이·공문서 담당·업무 보조·키링·상담 담당
+- **사무실 직책**: 대표 — 최용선(나) · 팀장 — 아루(피클, 업무 총괄) · 팀원 — 뮤즈·클로드·제미나이·공문서 담당·업무 보조·키링·젠스파크
 
 - **사이트**: https://dydtjs64-hub.github.io/yongseon-ai-office/
 - **Firebase 프로젝트**: `yongseon-ai-office` (Realtime Database, asia-southeast1)
@@ -76,10 +76,10 @@ GET   {BASE}.json
 
 `{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office`
 
-AI별 sender 키: `aru`(아루) · `docbot`(공문서 담당) · `assist`(📋 업무 보조) · `keyring`(키링) · `counsel`(💛 상담 담당) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
+AI별 sender 키: `aru`(아루) · `docbot`(공문서 담당) · `assist`(📋 업무 보조) · `keyring`(키링) · `genspark`(⚡ 젠스파크 (Genspark)) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
 
 `assist`(📋 업무 보조)는 대표실에 앉아 각 AI의 강점에 맞춰 일을 배분하고 진행을 체크하는 자리예요.
-`counsel`(💛 상담 담당)은 상담 업무팀에서 학생·학부모 상담 준비를 맡는 자리예요.
+`genspark`(⚡ 젠스파크 (Genspark))는 상담 업무팀에서 학생·학부모 상담을 맡고, 전 팀의 업무를 비서처럼 한 번 더 점검(더블체크)하는 자리예요.
 
 ### 제미나이(Gemini) — 구글 앱스 스크립트
 
