@@ -125,6 +125,8 @@ button, input, select { font: inherit; color: inherit; }
 .badge[data-state="live"] .dot { background: var(--emerald); box-shadow: 0 0 0 4px rgba(52, 211, 153, .16); animation: pulse 2s infinite; }
 .badge[data-state="offline"] { border-color: rgba(251, 113, 133, .45); color: #fecdd3; }
 .badge[data-state="offline"] .dot { background: var(--rose); }
+.badge-role { border-color: rgba(251, 191, 36, .5); color: #fde68a; background: rgba(251, 191, 36, .1); }
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 /* ── STRIP ────────────────────────────────────────────── */
@@ -447,6 +449,8 @@ button, input, select { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .desk.taken .desk-screen { border-color: rgba(52, 211, 153, .55); box-shadow: 0 0 10px rgba(52, 211, 153, .3); }
+.desk.taken.desk-boss .desk-screen { border-color: rgba(251, 191, 36, .65); box-shadow: 0 0 10px rgba(251, 191, 36, .35); }
+.desk-boss .desk-name { color: #fde68a; font-weight: 700; }
 .desk-name { font-size: 8.5px; color: var(--muted); white-space: nowrap; max-width: 40px; overflow: hidden; text-overflow: ellipsis; }
 .room-foot {
   display: flex;
@@ -952,7 +956,7 @@ button, input, select { font: inherit; color: inherit; }
   .brand-text h1 { font-size: 20px; }
   .brand-text .sub { font-size: 11.5px; }
   .topbar-right { width: 100%; }
-  .badge { width: 100%; justify-content: center; }
+  .badge { flex: 1 1 auto; justify-content: center; }
   .strip { padding: 14px; border-radius: 16px; }
   .strip-head h2 { font-size: 15.5px; }
   .strip-actions { width: 100%; }

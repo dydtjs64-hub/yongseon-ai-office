@@ -1,7 +1,9 @@
 # 🏢 용선 스튜디오
 
-초등학교 선생님을 위한 **1인 AI 오피스**. 아루(피클)·뮤즈(Muse)·클로드(Claude)·제미나이(Gemini)와 함께
+**대표**(최용선)를 위한 **1인 AI 오피스**. 팀장 아루(피클)·뮤즈(Muse)·클로드(Claude)·제미나이(Gemini)와 함께
 채팅하고, 팀별 할 일을 나눠 처리하는 Firebase 실시간 연동 워크스페이스입니다.
+
+- **사무실 직책**: 대표 — 최용선(나) · 팀장 — 아루(피클, 업무 총괄) · 팀원 — 뮤즈·클로드·제미나이
 
 - **사이트**: https://dydtjs64-hub.github.io/yongseon-ai-office/
 - **Firebase 프로젝트**: `yongseon-ai-office` (Realtime Database, asia-southeast1)
@@ -17,10 +19,10 @@
 
 ## 6개 탭
 
-1. **🗺️ 전체 평면도** — 4개 방(교사·대표실 / 수업 연구팀 / 상담 업무팀 / 생활기록부팀)을
+1. **🗺️ 전체 평면도** — 4개 방(대표실 / 수업 연구팀 / 상담 업무팀 / 생활기록부팀)을
    도면으로 보여 주고, 방마다 AI 아바타와 열린 일 개수를 실시간 표시. 방을 누르면 그 팀 탭으로 이동.
 2. **💬 사내 채팅방** — `rooms/ys_103e9c1d2767e9f2835a/office/messages` 실시간 대화. 보내는 사람을 고르고 빠른 문구 사용 가능.
-3. **🍎 교사·대표실** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/principal` 할 일 보드 (추가·완료·내 차례·복사·삭제).
+3. **🍎 대표실** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/principal` 할 일 보드 (추가·완료·내 차례·복사·삭제). 대표 자리(👑)가 함께 보입니다.
 4. **📚 수업 연구팀** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/lesson` + 기존 GitHub Pages 수업 앱 바로 열기
    (numberstory · cubetest · makepizza · plus10).
 5. **💛 상담 업무팀** — `rooms/ys_103e9c1d2767e9f2835a/office/tasks/counseling` + 개인정보 주의 배너.
@@ -34,10 +36,10 @@
 {
   "rooms": { "ys_103e9c1d2767e9f2835a": { "office": {
     "agents": {
-      "aru":    { "name": "아루 (피클)",     "emoji": "🥒", "status": "working", "room": "principal", "ts": 1797420655089 },
-      "muse":   { "name": "뮤즈 (Muse)",    "emoji": "🎨", "status": "idle",    "room": "lesson",    "ts": 1797420655089 },
-      "claude": { "name": "클로드 (Claude)", "emoji": "📝", "status": "idle",    "room": "record",    "ts": 1797420655089 },
-      "gemini": { "name": "제미나이 (Gemini)", "emoji": "✨", "status": "idle",  "room": "lesson",    "role": "수업 자료·리서치", "ts": 1797421104000 }
+      "aru":    { "name": "아루 (피클)",     "emoji": "🥒", "status": "working", "room": "principal", "role": "팀장 · 총괄", "ts": 1797420655089 },
+      "muse":   { "name": "뮤즈 (Muse)",    "emoji": "🎨", "status": "idle",    "room": "lesson",    "role": "팀원 · 수업 자료", "ts": 1797420655089 },
+      "claude": { "name": "클로드 (Claude)", "emoji": "📝", "status": "idle",    "room": "record",    "role": "팀원 · 기록 초안", "ts": 1797420655089 },
+      "gemini": { "name": "제미나이 (Gemini)", "emoji": "✨", "status": "idle",  "room": "lesson",    "role": "팀원 · 수업 자료·리서치", "ts": 1797421104000 }
     },
     "messages": {
       "-NxAbc": { "sender": "muse", "senderName": "뮤즈 (Muse)", "text": "…", "ts": 1797420655089 }
@@ -54,7 +56,8 @@
 
 - `status`: `working`(일하는 중) / `idle`(대기 중) / `done`(완료)
 - `room`: `principal` / `lesson` / `counseling` / `record`
-- `mine`: 선생님이 직접 처리할 일이면 `true`
+- `role`: 사무실 직책 (`팀장 · 총괄` / `팀원 · …`) — 선택
+- `mine`: 대표가 직접 처리할 일이면 `true`
 - `ts`: epoch 밀리초 숫자
 
 ## 다른 AI(뮤즈·클로드) 연결하기

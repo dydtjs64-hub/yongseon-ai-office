@@ -30,7 +30,7 @@ const OFFICE = "rooms/ys_103e9c1d2767e9f2835a/office";
 
 /* ── 상수 ─────────────────────────────────────────────── */
 const TEAMS = {
-  principal:  { emoji: "🍎", name: "교사·대표실" },
+  principal:  { emoji: "🍎", name: "대표실" },
   lesson:     { emoji: "📚", name: "수업 연구팀" },
   counseling: { emoji: "💛", name: "상담 업무팀" },
   record:     { emoji: "📝", name: "생활기록부팀" },
@@ -44,10 +44,10 @@ const DEFAULT_NAME = {
   muse: "뮤즈 (Muse)",
   claude: "클로드 (Claude)",
   gemini: "제미나이 (Gemini)",
-  teacher: "선생님(나)",
+  teacher: "대표 (나)",
 };
 const TEACHER = "teacher";
-const TEACHER_NAME = "선생님(나)";
+const TEACHER_NAME = "대표 (나)";
 
 /* ── 상태 ─────────────────────────────────────────────── */
 const state = {
@@ -164,7 +164,7 @@ function renderAgents() {
   if (!entries.length) {
     wrap.innerHTML = `<p class="muted small">${state.ready.agents ? "아직 초대된 AI가 없어요. <b>+ 새 AI 초대</b>로 첫 AI를 불러 주세요." : "AI 상태를 불러오는 중…"}</p>`;
     const title = $("#stripTitle");
-    if (title) title.textContent = state.ready.agents ? "아직 AI 비서가 없어요" : "AI 비서 3명이 사무실에 있어요";
+    if (title) title.textContent = state.ready.agents ? "아직 AI 팀이 없어요" : "팀장 아루와 AI 팀이 사무실에 있어요";
     return;
   }
 
@@ -184,7 +184,7 @@ function renderAgents() {
     .join("");
 
   const title = $("#stripTitle");
-  if (title) title.textContent = `AI 비서 ${entries.length}명이 사무실에 있어요`;
+  if (title) title.textContent = `AI 팀 ${entries.length}명이 사무실에 있어요`;
 }
 
 function entryOrder(key) {
@@ -223,17 +223,25 @@ function renderPlan() {
       const taken = inRoom
         .map((k) => {
           const a = agentInfo(k);
-          return `<div class="desk taken" title="${esc(a.name)} · ${esc(STATUS_LABEL[a.status] || a.status)}">
+          const meta = [a.role, STATUS_LABEL[a.status] || a.status].filter(Boolean).join(" · ");
+          return `<div class="desk taken" title="${esc(a.name)} · ${esc(meta)}">
             <span class="desk-screen">${esc(a.emoji)}</span>
             <span class="desk-name">${esc(a.name.split(" ")[0])}</span>
           </div>`;
         })
         .join("");
-      const emptyCount = Math.max(1, 3 - inRoom.length);
+      const bossDesk = team === "principal"
+        ? `<div class="desk taken desk-boss" title="대표 최용선 · 사무실 주인">
+            <span class="desk-screen">👑</span>
+            <span class="desk-name">대표</span>
+          </div>`
+        : "";
+      const seats = inRoom.length + (bossDesk ? 1 : 0);
+      const emptyCount = Math.max(1, 3 - seats);
       const empty = Array.from({ length: emptyCount })
         .map(() => `<div class="desk"><span class="desk-screen"></span><span class="desk-name">빈 자리</span></div>`)
         .join("");
-      desks.innerHTML = taken + empty;
+      desks.innerHTML = bossDesk + taken + empty;
     }
 
     const openEl = $(`[data-open="${team}"]`);
@@ -266,7 +274,7 @@ function renderStats() {
   const mEl = $("#statMine");
   if (mEl) mEl.textContent = String(mine);
   const mSub = $("#statMineSub");
-  if (mSub) mSub.textContent = mine ? "선생님이 처리할 일이 있어요" : "지금은 선생님 차례가 없어요";
+  if (mSub) mSub.textContent = mine ? "대표가 처리할 일이 있어요" : "지금은 대표 차례가 없어요";
 
   const msgs = chatList();
   const todayMsgs = msgs.filter((m) => isToday(m.ts)).length;
@@ -290,7 +298,7 @@ function renderHighlights() {
   const rows = [
     { icon: "✅", text: `완료 <b>${done}</b>개 · 남은 일 <b>${open}</b>개`, tab: open ? "principal" : "plan" },
     { icon: "🟢", text: working ? `지금 <b>${working}</b>명이 일하는 중` : "지금은 모두 대기 중", tab: "plan" },
-    { icon: "🙋", text: mine ? `선생님 차례 <b>${mine}</b>개` : "선생님 차례 없음", tab: "plan" },
+    { icon: "🙋", text: mine ? `대표 차례 <b>${mine}</b>개` : "대표 차례 없음", tab: "plan" },
     { icon: "💬", text: `오늘 사내 채팅 <b>${msgs}</b>개`, tab: "chat" },
   ];
   box.innerHTML = rows
@@ -347,7 +355,7 @@ function renderChat(forceBottom = false) {
       const sender = String(m.sender || "teacher");
       const isMe = sender === TEACHER;
       const info = isMe ? { name: TEACHER_NAME, emoji: DEFAULT_EMOJI.teacher } : agentInfo(sender);
-      const name = m.senderName || info.name;
+      const name = isMe ? TEACHER_NAME : (m.senderName || info.name);
       const emoji = m.emoji || info.emoji;
       return `<div class="msg ${isMe ? "msg--me" : ""}" data-agent="${esc(sender)}">
         <div class="msg-ava">${esc(emoji)}</div>
