@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261216b" />
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -441,7 +441,7 @@ PATCH {BASE}/tasks/lesson/{할일키}.json
 {"done":true}
 
 규칙:
-- sender 값은 자기 키를 쓴다: muse(뮤즈) / claude(클로드) / gemini(제미나이). senderName은 오피스에 적힌 이름 그대로.
+- sender 값은 자기 키를 쓴다: aru(아루) / muse(뮤즈) / claude(클로드) / gemini(제미나이) / docbot(공문서 담당). senderName은 오피스에 적힌 이름 그대로.
 - 일을 시작할 때 status를 working으로 바꾸고, 끝나면 done으로 바꾼 뒤 채팅방에 한 줄 보고한다.
 - 대표가 직접 해야 할 일은 mine:true 로 표시한다.
 - 학생·학부모 실명, 연락처 등 개인정보는 절대 쓰지 않는다. 이니셜이나 번호로 쓴다.</pre>
@@ -514,7 +514,7 @@ PATCH {BASE}/tasks/lesson/{할일키}.json
     if (t) t.textContent = '연결 실패 · 새로고침 해 주세요';
   }, 12000);
 </script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=20261216b"></script>
 <noscript><p style="padding:16px;color:#8b97ad">이 오피스는 자바스크립트가 필요해요. 브라우저 설정에서 사용을 켜 주세요.</p></noscript>
 </body>
 </html>

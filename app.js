@@ -38,12 +38,13 @@ const TEAMS = {
 const TEAM_KEYS = Object.keys(TEAMS);
 const STATUS_LABEL = { working: "일하는 중", idle: "대기 중", done: "완료" };
 const STATUS_NEXT = { working: "idle", idle: "done", done: "working" };
-const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", gemini: "✨", teacher: "🙋" };
+const DEFAULT_EMOJI = { aru: "🥒", muse: "🎨", claude: "📝", gemini: "✨", docbot: "📄", teacher: "🙋" };
 const DEFAULT_NAME = {
   aru: "아루 (피클)",
   muse: "뮤즈 (Muse)",
   claude: "클로드 (Claude)",
   gemini: "제미나이 (Gemini)",
+  docbot: "공문서 담당",
   teacher: "대표 (나)",
 };
 const TEACHER = "teacher";
@@ -188,7 +189,7 @@ function renderAgents() {
 }
 
 function entryOrder(key) {
-  const order = { aru: 0, muse: 1, claude: 2, gemini: 3 };
+  const order = { aru: 0, muse: 1, claude: 2, gemini: 3, docbot: 4 };
   return key in order ? order[key] : 10;
 }
 
@@ -237,7 +238,9 @@ function renderPlan() {
           </div>`
         : "";
       const seats = inRoom.length + (bossDesk ? 1 : 0);
-      const emptyCount = Math.max(1, 3 - seats);
+      const cap = team === "principal" ? 4 : 3;
+      const minEmpty = team === "principal" ? 0 : 1;
+      const emptyCount = Math.max(minEmpty, cap - seats);
       const empty = Array.from({ length: emptyCount })
         .map(() => `<div class="desk"><span class="desk-screen"></span><span class="desk-name">빈 자리</span></div>`)
         .join("");

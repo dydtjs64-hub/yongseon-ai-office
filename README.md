@@ -3,7 +3,7 @@
 **대표**(최용선)를 위한 **1인 AI 오피스**. 팀장 아루(피클)·뮤즈(Muse)·클로드(Claude)·제미나이(Gemini)와 함께
 채팅하고, 팀별 할 일을 나눠 처리하는 Firebase 실시간 연동 워크스페이스입니다.
 
-- **사무실 직책**: 대표 — 최용선(나) · 팀장 — 아루(피클, 업무 총괄) · 팀원 — 뮤즈·클로드·제미나이
+- **사무실 직책**: 대표 — 최용선(나) · 팀장 — 아루(피클, 업무 총괄) · 팀원 — 뮤즈·클로드·제미나이·공문서 담당
 
 - **사이트**: https://dydtjs64-hub.github.io/yongseon-ai-office/
 - **Firebase 프로젝트**: `yongseon-ai-office` (Realtime Database, asia-southeast1)
@@ -76,7 +76,7 @@ GET   {BASE}.json
 
 `{BASE}` = `https://yongseon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/ys_103e9c1d2767e9f2835a/office`
 
-AI별 sender 키: `aru`(아루) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이)
+AI별 sender 키: `aru`(아루) · `muse`(뮤즈) · `claude`(클로드) · `gemini`(제미나이) · `docbot`(공문서 담당)
 
 ### 제미나이(Gemini) — 구글 앱스 스크립트
 
